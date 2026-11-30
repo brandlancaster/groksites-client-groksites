@@ -1,0 +1,29 @@
+name: Add missing binaries
+on:
+  push:
+    paths:
+      - "binaries.tar.b64"
+      - ".github/workflows/add-binaries.yml"
+  workflow_dispatch:
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode binaries and remove helpers
+        run: |
+          set -euo pipefail
+          test -f binaries.tar.b64
+          base64 -d binaries.tar.b64 | tar -xf -
+          rm -f binaries.tar.b64
+          rm -f .github/workflows/add-binaries.yml
+          rmdir .github/workflows 2>/dev/null || true
+          rmdir .github 2>/dev/null || true
+          git config user.name "GSBuilder"
+          git config user.email "builder@groksites.com"
+          git add -A
+          git status
+          git commit -m "Add site image binaries missing from GitHub."
+          git push
