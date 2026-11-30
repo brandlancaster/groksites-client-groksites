@@ -22,7 +22,7 @@ The `groksites.com` domain is **not** attached yet.
 | `styles.css` | All styles. Theme colors are CSS variables in `:root` |
 | `pricing.js` | **Single source for prices** (see below) |
 | `script.js` | Mobile menu, work filters, sample form, scroll reveal, footer year |
-| `favicon.svg`, `og-image.png` | Icon and 1200×630 social preview image |
+| `favicon.svg`, `og-image.png` | Icon and 1200×630 social preview image. Note: `og-image.png` is binary and is deployed to Pages but may be missing from the GitHub copy (the push tool only handles text) — regenerate or add it manually if needed |
 
 Preview locally: `python3 -m http.server 8973` then open http://127.0.0.1:8973/
 
