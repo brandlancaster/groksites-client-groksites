@@ -22,7 +22,7 @@ The `groksites.com` domain is **not** attached yet.
 | `styles.css` | All styles. Theme colors are CSS variables in `:root` |
 | `pricing.js` | **Single source for prices** (see below) |
 | `script.js` | Mobile menu, work filters, sample form, scroll reveal, footer year |
-| `favicon.svg`, `og-image.png` | Icon and 1200×630 social preview image. Note: `og-image.png` is binary and is deployed to Pages but may be missing from the GitHub copy (the push tool only handles text) — regenerate or add it manually if needed |
+| `favicon.svg`, `og-image.png` | Icon and 1200×630 social preview image |
 
 Preview locally: `python3 -m http.server 8973` then open http://127.0.0.1:8973/
 
@@ -50,7 +50,6 @@ Current (draft, still being finalized):
   Lumbrera Cocina Costera (gs-demo-restaurant), The Larkholt Group (gs-demo-realtor). Home shows the same 4.
   Edit the cards directly in `work.html` / `index.html` (`.work-card.live`); thumbnails are `images/work/demo-*.webp` (800×500, cropped from each demo's 1280px home screenshot, lazy-loaded).
   Remaining 8 niche cards are "Demo coming soon" placeholders. Do not list prospect demos without consent.
-- **Binary files not yet in GitHub**: `og-image.png`, `images/work/demo-contractor.webp`, `demo-coffee.webp`, `demo-restaurant.webp`, `demo-realtor.webp` (deployed to Pages; committed locally).
 - **Policy wording to confirm**: annual offer terms; that bigger work is "scoped separately"; domain fees separate; site ownership/handoff ("confirmed in your agreement"); billing cadence ("Billed monthly"); "monitoring and fixes" in the care plan; update requests "by email".
 - **No phone number, address, team names, testimonials, client logos or stats** are shown — add only real, approved ones.
 - `canonical` / `og:url` / `og:image` point at `https://gs-groksites.pages.dev` — switch to `https://groksites.com` at launch.
