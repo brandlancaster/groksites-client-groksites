@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing | Grok Sites</title>
+  <meta name="description" content="Website build $500 one-time. Hosting and care $99/month with up to 1 hour of updates. Build included when you prepay a year of hosting.">
+  <!-- DRAFT: remove the robots noindex line on every page at launch (see README). -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://gs-groksites.pages.dev/pricing">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grok Sites">
+  <meta property="og:title" content="Pricing | Grok Sites">
+  <meta property="og:description" content="Website build $500 one-time. Hosting and care $99/month with up to 1 hour of updates. Build included when you prepay a year of hosting.">
+  <meta property="og:url" content="https://gs-groksites.pages.dev/pricing">
+  <meta property="og:image" content="https://gs-groksites.pages.dev/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#080b11">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Grok Sites home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a63ad"/><stop offset="1" stop-color="#173c6e"/></linearGradient></defs>
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#lg)" stroke="#c8d0db" stroke-width="1.4"/>
+          <path d="M7.5 10.5h17" stroke="#c8d0db" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+          <path d="M21.2 15A6 6 0 1 0 22 18.5h-5.2" fill="none" stroke="#f4f7fb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="wordmark">Grok<span>Sites</span></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span>Menu</button>
+      <nav id="menu" aria-label="Main">
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a href="process.html">Process</a>
+        <a href="pricing.html" aria-current="page">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="faq.html">FAQ</a>
+        <a class="nav-cta" href="contact.html">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="eyebrow">Pricing</span>
+        <h1>Straightforward pricing for a professional website.</h1>
+        <p class="lead">A one-time build fee and one monthly plan for hosting and updates. Pricing is still being finalized and may change.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="price-grid">
+          <div class="price-card reveal">
+            <h3>Website build</h3>
+            <p class="desc">Custom design and build of your small-business website.</p>
+            <div class="price"><span class="amt"><span data-price="build">$500</span></span><span class="per">one-time</span></div>
+            <p class="price-sub">Paired with the hosting &amp; care plan.</p>
+            <ul class="ticks">
+              <li>Custom, mobile-first design</li>
+              <li>Core pages: home, services, about, contact</li>
+              <li>Booking, map and contact embeds</li>
+              <li>Search-ready titles and social previews</li>
+              <li>Working demo before you approve</li>
+            </ul>
+            <a class="btn ghost" href="contact.html?plan=build">Start with a build</a>
+          </div>
+          <div class="price-card featured reveal">
+            <span class="badge">Recommended</span>
+            <h3>Hosting &amp; care</h3>
+            <p class="desc">We host your site and keep it accurate, month after month.</p>
+            <div class="price"><span class="amt"><span data-price="care">$99</span></span><span class="per">/ month</span></div>
+            <p class="price-sub">Billed monthly.</p>
+            <ul class="ticks">
+              <li>Fast, secure hosting with HTTPS</li>
+              <li>Up to <span data-price="careHours">1 hour</span> of updates each month</li>
+              <li>Normally up to <span data-price="careUpdates">4</span> small updates per month</li>
+              <li>Monitoring and fixes if something breaks</li>
+              <li>Send update requests by email</li>
+            </ul>
+            <a class="btn primary" href="contact.html?plan=monthly">Choose monthly</a>
+          </div>
+          <div class="price-card reveal" id="annual">
+            <span class="badge">Offer</span>
+            <h3>Build included with annual hosting</h3>
+            <p class="desc">Prepay a year of hosting &amp; care and we include the build.</p>
+            <div class="price"><span class="amt"><span data-price="annualBuild">$0</span></span><span class="per">build <span class="strike"><span data-price="build">$500</span></span></span></div>
+            <p class="price-sub">12 &times; <span data-price="care">$99</span> = <span data-price="annualTotal">$1,188</span> prepaid for the year.</p>
+            <ul class="ticks">
+              <li>Everything in the website build</li>
+              <li>Everything in hosting &amp; care</li>
+              <li>12 months of hosting, paid up front</li>
+              <li>No separate build fee</li>
+            </ul>
+            <a class="btn silver" href="contact.html?plan=annual">Ask about the offer</a>
+          </div>
+        </div>
+        <p class="note" style="margin-top:20px">Pricing and the annual offer are being finalized and may change. Your quote will confirm current terms before any work begins.</p>
+      </div>
+    </section>
+
+    <section class="section alt" id="updates">
+      <div class="wrap split">
+        <div>
+          <span class="eyebrow">Hosting &amp; care</span>
+          <h2>What counts as a small update?</h2>
+          <p class="lead">Your plan includes up to <span data-price="careHours">1 hour</span> of update work each month — measured as the time the work would take a person to do — which normally covers up to <span data-price="careUpdates">4</span> small updates.</p>
+          <p class="muted">Bigger projects, like new sections, new pages or a redesign, can be scoped separately. We’ll always tell you first if a request goes beyond your plan.</p>
+        </div>
+        <div class="grid g2">
+          <div class="panel reveal">
+            <h3>Usually a small update</h3>
+            <ul class="ticks">
+              <li>Change hours, prices or phone number</li>
+              <li>Swap or add a few photos</li>
+              <li>Edit text on an existing page</li>
+              <li>Add a holiday or announcement banner</li>
+              <li>Update a menu or service list</li>
+              <li>Change a booking or social link</li>
+            </ul>
+          </div>
+          <div class="panel reveal">
+            <h3>Usually a bigger project</h3>
+            <ul class="ticks muted">
+              <li>Adding new pages or sections</li>
+              <li>A new design or rebrand</li>
+              <li>New features or integrations</li>
+              <li>Writing lots of new content</li>
+              <li>Online store or custom app work</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap narrow">
+        <div class="section-head">
+          <span class="eyebrow">Fine print</span>
+          <h2>Pricing questions</h2>
+        </div>
+        <div class="faq">
+          <details><summary>What does the <span data-price="build">$500</span> build include?</summary><div><p>Design and build of a custom small-business website: your core pages, mobile-first layout, contact and booking options, and search-ready basics. You review a working demo and request changes before you approve it.</p></div></details>
+          <details><summary>What does the <span data-price="care">$99</span>/month plan cover?</summary><div><p>Hosting for your site, monitoring, fixes if something breaks, and up to <span data-price="careHours">1 hour</span> of update work each month — normally up to <span data-price="careUpdates">4</span> small updates.</p></div></details>
+          <details><summary>How is the update hour measured?</summary><div><p>By how long the work would take a person to do by hand, not by how long it actually takes us. That keeps it simple and predictable for you.</p></div></details>
+          <details><summary>How does the annual offer work?</summary><div><p>Prepay 12 months of hosting &amp; care (12 &times; <span data-price="care">$99</span> = <span data-price="annualTotal">$1,188</span>) and the website build is included at no extra charge. This offer is still being finalized and its terms may change.</p></div></details>
+          <details><summary>Do I need my own domain?</summary><div><p>If you already have one, we’ll connect it. If not, we can help you choose and register one. Domain registration fees are separate.</p></div></details>
+          <details><summary>What if I need more than a small update?</summary><div><p>Tell us what you have in mind. We’ll let you know whether it fits in your monthly plan or should be scoped as its own project, before any work starts.</p></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tight">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <span class="eyebrow">Get started</span>
+          <h2>Get a website you don’t have to manage.</h2>
+          <p class="lead">Start with a short brief. We’ll follow up with a plan and a quote that confirms current pricing.</p>
+          <div class="btn-row">
+            <a class="btn primary" href="contact.html">Start your project <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn ghost" href="pricing.html">See pricing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="Grok Sites home">
+            <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a63ad"/><stop offset="1" stop-color="#173c6e"/></linearGradient></defs>
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#lg)" stroke="#c8d0db" stroke-width="1.4"/>
+          <path d="M7.5 10.5h17" stroke="#c8d0db" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+          <path d="M21.2 15A6 6 0 1 0 22 18.5h-5.2" fill="none" stroke="#f4f7fb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+            <span class="wordmark">Grok<span>Sites</span></span>
+          </a>
+          <p class="blurb">Fast, mobile-first websites for small businesses — built, hosted and kept up to date for one simple monthly plan.</p>
+        </div>
+        <div>
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="work.html">Work</a></li>
+            <li><a href="process.html">Process</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Plans</h4>
+          <ul>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="pricing.html#annual">Annual offer</a></li>
+            <li><a href="pricing.html#updates">What counts as an update</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="contact.html">Start a project</a></li>
+            <li><a href="mailto:hello@groksites.com">hello@groksites.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; <span data-year>2026</span> Grok Sites. All rights reserved.</span>
+        <span>groksites.com</span>
+      </div>
+    </div>
+  </footer>
+  <script src="pricing.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
