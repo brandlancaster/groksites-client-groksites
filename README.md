@@ -22,6 +22,7 @@ The `groksites.com` domain is **not** attached yet.
 | `styles.css` | All styles. Theme colors are CSS variables in `:root` |
 | `pricing.js` | **Single source for prices** (see below) |
 | `script.js` | Mobile menu, work filters, sample form, scroll reveal, footer year |
+| `images/hero/` | Home hero photo: `hero-owner-1280.webp` (desktop, 1280×720) and `hero-owner-800.webp` (mobile crop, 800×600), served with `<picture>`. AI-generated image of a fictional person (not a real customer). Alternates are kept outside the repo. |
 | `favicon.svg`, `og-image.png` | Icon and 1200×630 social preview image |
 
 Preview locally: `python3 -m http.server 8973` then open http://127.0.0.1:8973/
