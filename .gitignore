@@ -1,0 +1,4 @@
+_preview/
+.DS_Store
+*.log
+node_modules/
