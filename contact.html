@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get started | Grok Sites</title>
+  <meta name="description" content="Start your Grok Sites project. Tell us about your business and we’ll plan a demo website for you.">
+  <!-- DRAFT: remove the robots noindex line on every page at launch (see README). -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://gs-groksites.pages.dev/contact">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grok Sites">
+  <meta property="og:title" content="Get started | Grok Sites">
+  <meta property="og:description" content="Start your Grok Sites project. Tell us about your business and we’ll plan a demo website for you.">
+  <meta property="og:url" content="https://gs-groksites.pages.dev/contact">
+  <meta property="og:image" content="https://gs-groksites.pages.dev/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#080b11">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Grok Sites home">
+        <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a63ad"/><stop offset="1" stop-color="#173c6e"/></linearGradient></defs>
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#lg)" stroke="#c8d0db" stroke-width="1.4"/>
+          <path d="M7.5 10.5h17" stroke="#c8d0db" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+          <path d="M21.2 15A6 6 0 1 0 22 18.5h-5.2" fill="none" stroke="#f4f7fb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="wordmark">Grok<span>Sites</span></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span>Menu</button>
+      <nav id="menu" aria-label="Main">
+        <a href="services.html">Services</a>
+        <a href="work.html">Work</a>
+        <a href="process.html">Process</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html">About</a>
+        <a href="faq.html">FAQ</a>
+        <a class="nav-cta" href="contact.html" aria-current="page">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="eyebrow">Get started</span>
+        <h1>Let’s build your website.</h1>
+        <p class="lead">Tell us a little about your business. We’ll follow up with next steps and a plan for your demo site.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap split wide-left" style="align-items:start">
+        <div class="form-card">
+          <form id="start-form" novalidate>
+            <div class="form-grid two">
+              <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+              <div><label for="business">Business name</label><input id="business" name="business" autocomplete="organization" required></div>
+              <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+              <div><label for="phone">Phone <span class="opt">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+              <div><label for="type">Type of business</label>
+                <select id="type" name="type">
+                  <option value="">Choose one</option><option>Trades &amp; home services</option><option>Beauty &amp; wellness</option><option>Auto</option><option>Food &amp; drink</option><option>Retail</option><option>Professional services</option><option>Other</option>
+                </select></div>
+              <div><label for="plan">Plan you’re interested in</label>
+                <select id="plan" name="plan">
+                  <option value="">Not sure yet</option>
+                  <option value="monthly">Build + monthly hosting &amp; care</option>
+                  <option value="annual">Build included with annual hosting</option>
+                  <option value="build">Website build</option>
+                </select></div>
+            </div>
+            <fieldset style="margin-top:18px">
+              <legend>Do you have a website now?</legend>
+              <div class="choices">
+                <label><input type="radio" name="current" value="none"> No website</label>
+                <label><input type="radio" name="current" value="refresh"> Yes, needs a refresh</label>
+                <label><input type="radio" name="current" value="listing"> Just a listing / social page</label>
+              </div>
+            </fieldset>
+            <div style="margin-top:18px"><label for="url">Current website or listing <span class="opt">(optional)</span></label><input id="url" name="url" type="url" placeholder="https://"></div>
+            <div style="margin-top:18px"><label for="msg">Tell us about your business</label><textarea id="msg" name="msg" placeholder="What you do, where you’re located, and what you’d like your site to help with."></textarea></div>
+            <div class="btn-row" style="margin-top:22px"><button class="btn primary" type="submit">Send my brief <span class="arrow" aria-hidden="true">&rarr;</span></button></div>
+            <div id="form-msg" class="form-msg" tabindex="-1"></div>
+          </form>
+        </div>
+        <aside class="grid">
+          <div class="panel"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></div><h3>Email us</h3><p class="muted">Prefer email? Write to us anytime.</p><p><a href="mailto:hello@groksites.com">hello@groksites.com</a></p></div>
+          <div class="panel"><h3>What happens next</h3>
+            <ol class="ticks" style="list-style:none">
+              <li>We review your brief.</li>
+              <li>We reply with questions and a plan.</li>
+              <li>We build your demo for review.</li>
+            </ol>
+          </div>
+          <div class="panel"><h3>Pricing at a glance</h3>
+            <dl class="kv">
+              <div><dt>Website build</dt><dd><span data-price="build">$500</span></dd></div>
+              <div><dt>Hosting &amp; care</dt><dd><span data-price="care">$99</span>/mo</dd></div>
+              <div><dt>Annual prepay</dt><dd>Build included*</dd></div>
+            </dl>
+            <p class="note">*Offer terms may change. <a href="pricing.html">Details</a></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="Grok Sites home">
+            <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a63ad"/><stop offset="1" stop-color="#173c6e"/></linearGradient></defs>
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#lg)" stroke="#c8d0db" stroke-width="1.4"/>
+          <path d="M7.5 10.5h17" stroke="#c8d0db" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
+          <path d="M21.2 15A6 6 0 1 0 22 18.5h-5.2" fill="none" stroke="#f4f7fb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+            <span class="wordmark">Grok<span>Sites</span></span>
+          </a>
+          <p class="blurb">Fast, mobile-first websites for small businesses — built, hosted and kept up to date for one simple monthly plan.</p>
+        </div>
+        <div>
+          <h4>Studio</h4>
+          <ul>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="work.html">Work</a></li>
+            <li><a href="process.html">Process</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Plans</h4>
+          <ul>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="pricing.html#annual">Annual offer</a></li>
+            <li><a href="pricing.html#updates">What counts as an update</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="contact.html">Start a project</a></li>
+            <li><a href="mailto:hello@groksites.com">hello@groksites.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>&copy; <span data-year>2026</span> Grok Sites. All rights reserved.</span>
+        <span>groksites.com</span>
+      </div>
+    </div>
+  </footer>
+  <script src="pricing.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
