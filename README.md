@@ -13,7 +13,7 @@ The `groksites.com` domain is **not** attached yet.
 | `index.html` | Home — hero, value strip, services, how it works, featured work, pricing teaser, CTA |
 | `services.html` | What we build — sites, mobile-first, static/fast, booking & embeds, search basics, care plan |
 | `pricing.html` | Build, monthly care, annual offer, "what counts as a small update", pricing FAQ (`#annual`, `#updates`) |
-| `work.html` | Demo gallery — 4 live fictional demo cards + 8 "Demo coming soon" niche cards, with filters |
+| `work.html` | Demo gallery — 12 live fictional demo cards with category filters |
 | `process.html` | Brief → Demo → Approve → Launch → Care timeline + what we ask for |
 | `about.html` | Studio story and approach (no names, stats or client claims) |
 | `faq.html` | Grouped FAQ (`details`/`summary`) |
@@ -45,11 +45,18 @@ Current (draft, still being finalized):
 
 - **Email `hello@groksites.com`** — placeholder; confirm the mailbox exists (footer on every page, `contact.html`, `about.html`).
 - **Contact form** — no backend. `script.js` shows a sample confirmation only. Connect a form service (e.g. Cloudflare Pages Functions, Formspree) before launch.
-- **Work gallery** — 4 live demos (all fictional businesses, labeled "Fictional demo business"):
+- **Work gallery** — 12 live demos, all fictional businesses, each labeled "Fictional demo business":
   Bowerholt Construction (gs-demo-contractor), Amberwick Coffee & Bakery (gs-demo-coffee),
-  Lumbrera Cocina Costera (gs-demo-restaurant), The Larkholt Group (gs-demo-realtor). Home shows the same 4.
+  Lumbrera Cocina Costera (gs-demo-restaurant), The Larkholt Group (gs-demo-realtor),
+  Kiln & Collar Barbers (gs-demo-barbershop), Axlehouse Auto Service (gs-demo-auto),
+  Pellora Salon & Day Spa (gs-demo-salon), Farrowline Plumbing (gs-demo-plumbing),
+  Wainyard Moving & Storage (gs-demo-storage), Wrenloam Landscape Co. (gs-demo-landscaping),
+  Orren Athletics (gs-demo-fitness), Vellumcroft Accounting (gs-demo-professional).
+  Home features 6: contractor, restaurant, barbershop, plumbing, fitness, realtor.
+  Filters use space-separated `data-cat` values: home, food, beauty, wellness, auto, moving, realestate, pro.
   Edit the cards directly in `work.html` / `index.html` (`.work-card.live`); thumbnails are `images/work/demo-*.webp` (800×500, cropped from each demo's 1280px home screenshot, lazy-loaded).
-  Remaining 8 niche cards are "Demo coming soon" placeholders. Do not list prospect demos without consent.
+  Do not list prospect (real-business) demos without consent.
+- **Binary files** (`og-image.png`, `images/work/*.webp`) can't go through the text-only GitHub push tool; they are added to GitHub with a one-shot, self-deleting unpack workflow.
 - **Policy wording to confirm**: annual offer terms; that bigger work is "scoped separately"; domain fees separate; site ownership/handoff ("confirmed in your agreement"); billing cadence ("Billed monthly"); "monitoring and fixes" in the care plan; update requests "by email".
 - **No phone number, address, team names, testimonials, client logos or stats** are shown — add only real, approved ones.
 - `canonical` / `og:url` / `og:image` point at `https://gs-groksites.pages.dev` — switch to `https://groksites.com` at launch.
