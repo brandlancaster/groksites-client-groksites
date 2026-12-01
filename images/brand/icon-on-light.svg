@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80.00 80.00" width="80.00" height="80.00" fill="none" role="img" aria-label="Grok Sites">
+
+<defs><linearGradient id="lumen-icon-g-light" gradientUnits="userSpaceOnUse" x1="14.0" y1="14.0" x2="66.0" y2="66.0"><stop offset="0" stop-color="#3b7bd4"/><stop offset="1" stop-color="#173c6e"/></linearGradient></defs>
+
+<path d="M58.061 21.297 A26.000 26.000 0 1 0 63.369 51.398 L54.740 47.189 A16.400 16.400 0 1 1 51.392 28.203 Z" fill="url(#lumen-icon-g-light)"/><rect x="39.520" y="37.120" width="21.680" height="9.600" fill="url(#lumen-icon-g-light)"/><circle cx="61.200" cy="41.920" r="4.800" fill="url(#lumen-icon-g-light)"/>
+</svg>
