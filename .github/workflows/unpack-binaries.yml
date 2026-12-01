@@ -1,0 +1,26 @@
+name: Unpack Lumen binaries
+on:
+  push:
+    paths:
+      - binaries.tar.b64
+      - .github/workflows/unpack-binaries.yml
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode, commit binaries, remove helper files
+        run: |
+          set -euo pipefail
+          base64 -d binaries.tar.b64 | tar -xf -
+          rm -f binaries.tar.b64
+          rm -f .github/workflows/unpack-binaries.yml
+          git config user.name "GSBuilder"
+          git config user.email "builder@groksites.com"
+          git add favicon-32.png favicon.ico apple-touch-icon.png og-image.png
+          git add -u -- binaries.tar.b64 .github/workflows/unpack-binaries.yml
+          git status
+          git commit -m "Add Lumen favicon set and og-image; remove unpack workflow"
+          git push
