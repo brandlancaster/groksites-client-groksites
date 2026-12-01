@@ -1,6 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Grok Sites">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a63ad"/><stop offset="1" stop-color="#173c6e"/></linearGradient></defs>
-  <rect x="1" y="1" width="30" height="30" rx="8" fill="url(#g)" stroke="#c8d0db" stroke-width="1.4"/>
-  <path d="M7.5 10.5h17" stroke="#c8d0db" stroke-width="1.4" stroke-linecap="round" opacity=".7"/>
-  <path d="M21.2 15A6 6 0 1 0 22 18.5h-5.2" fill="none" stroke="#f4f7fb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" role="img" aria-label="Grok Sites">
+  <rect width="32" height="32" rx="8" fill="#080b11"/>
+  <g transform="translate(2.4 2.4) scale(0.34)">
+    
+
+<defs><linearGradient id="favicon-g" gradientUnits="userSpaceOnUse" x1="14.0" y1="14.0" x2="66.0" y2="66.0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#eef2f7"/><stop offset="1" stop-color="#8b95a4"/></linearGradient></defs>
+<g transform="translate(40.0 40.0) scale(1.16) translate(-40.0 -40.0)" opacity="0.16"><path d="M58.061 21.297 A26.000 26.000 0 1 0 63.369 51.398 L54.740 47.189 A16.400 16.400 0 1 1 51.392 28.203 Z" fill="#7aa9e0"/><rect x="39.520" y="37.120" width="21.680" height="9.600" fill="#7aa9e0"/><circle cx="61.200" cy="41.920" r="4.800" fill="#7aa9e0"/></g><g transform="translate(40.0 40.0) scale(1.07) translate(-40.0 -40.0)" opacity="0.28"><path d="M58.061 21.297 A26.000 26.000 0 1 0 63.369 51.398 L54.740 47.189 A16.400 16.400 0 1 1 51.392 28.203 Z" fill="#3b7bd4"/><rect x="39.520" y="37.120" width="21.680" height="9.600" fill="#3b7bd4"/><circle cx="61.200" cy="41.920" r="4.800" fill="#3b7bd4"/></g>
+<path d="M58.061 21.297 A26.000 26.000 0 1 0 63.369 51.398 L54.740 47.189 A16.400 16.400 0 1 1 51.392 28.203 Z" fill="url(#favicon-g)"/><rect x="39.520" y="37.120" width="21.680" height="9.600" fill="url(#favicon-g)"/><circle cx="61.200" cy="41.920" r="4.800" fill="url(#favicon-g)"/>
+
+  </g>
 </svg>

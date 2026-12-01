@@ -115,13 +115,19 @@ p:last-child { margin-bottom: 0; }
 }
 .nav { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); gap: 12px; }
 .brand {
-  display: flex; align-items: center; gap: 10px; text-decoration: none;
-  color: var(--silver-bright); font-family: var(--display); font-weight: 600;
-  letter-spacing: -0.03em; font-size: 1.22rem; flex-shrink: 0;
+  display: flex; align-items: center; text-decoration: none;
+  flex-shrink: 0; line-height: 0;
 }
-.brand:hover { color: var(--silver-bright); }
-.brand svg { width: 32px; height: 32px; }
-.brand .wordmark span { color: var(--blue-soft); }
+.brand:hover { opacity: 0.88; }
+.brand-logo {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+.site-footer .brand-logo { height: 36px; }
+@media (max-width: 520px) {
+  .brand-logo, .site-footer .brand-logo { height: 30px; }
+}
 
 .menu-btn {
   display: inline-flex; align-items: center; gap: 8px;
