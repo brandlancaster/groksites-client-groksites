@@ -1,10 +1,10 @@
 # Grok Sites — business website (groksites.com)
 
 Static, mobile-first marketing site for **Grok Sites**, a small-business web design studio.
-Plain HTML/CSS/JS — **no build step, no dependencies**. Draft status: every page is `noindex, nofollow`.
+Plain HTML/CSS/JS — **no build step, no dependencies**. Launched Dec 8, 2026: indexable by search engines (only `404.html` is `noindex`).
 
-Live draft: https://gs-groksites.pages.dev (Cloudflare Pages project `gs-groksites`).
-The `groksites.com` domain is **not** attached yet.
+Live: https://groksites.com (Cloudflare Pages project `gs-groksites`; `groksites.com` and `www.groksites.com` are attached).
+`_worker.js` 301-redirects `www.groksites.com` and `gs-groksites.pages.dev` to `https://groksites.com`, keeping path and query.
 
 ## Pages
 
@@ -61,22 +61,23 @@ Current (draft, still being finalized):
 - **Binary files** (`og-image.png`, `images/work/*.webp`) can't go through the text-only GitHub push tool; they are added to GitHub with a one-shot, self-deleting unpack workflow.
 - **Policy wording to confirm**: annual offer terms; that bigger work is "scoped separately"; domain fees separate; site ownership/handoff ("confirmed in your agreement"); billing cadence ("Billed monthly"); "monitoring and fixes" in the care plan; update requests "by email".
 - **No phone number, address, team names, testimonials, client logos or stats** are shown — add only real, approved ones.
-- `canonical` / `og:url` / `og:image` point at `https://gs-groksites.pages.dev` — switch to `https://groksites.com` at launch.
+- `canonical` / `og:url` / `og:image` point at `https://groksites.com`.
+- `robots.txt` allows all crawlers and links `https://groksites.com/sitemap.xml`; `sitemap.xml` lists the 8 main pages (pretty URLs).
+- `_worker.js` (Pages advanced mode) handles host redirects and passes everything else to `env.ASSETS.fetch(request)`. Include it in every deploy.
 
-## Launch checklist (make it indexable)
+## Launch checklist (make it indexable) — done Dec 8, 2026
 
-1. Remove `<meta name="robots" content="noindex, nofollow">` (and the DRAFT comment above it) from every `.html` file:
-   `sed -i '/DRAFT: remove the robots/d;/name="robots"/d' *.html`
-2. Replace `https://gs-groksites.pages.dev` with `https://groksites.com` in all `.html` files.
-3. Optionally add `robots.txt` and `sitemap.xml`.
-4. Attach the custom domain to the Pages project in Cloudflare.
+1. Removed the `noindex, nofollow` meta tags (and the DRAFT comments) from every page except `404.html`, which stays `noindex`.
+2. Replaced `https://gs-groksites.pages.dev` with `https://groksites.com` in the canonical / og tags.
+3. Added `robots.txt` and `sitemap.xml`.
+4. Custom domains `groksites.com` and `www.groksites.com` attached; host redirects via `_worker.js`.
 
 ## Deploy (Cloudflare Pages)
 
 Deploy only the site files (not `_preview/`, `.git`, README optional):
 
 ```bash
-tmp=$(mktemp -d) && cp *.html *.css *.js favicon.svg favicon-32.png favicon.ico apple-touch-icon.png og-image.png "$tmp" && cp -a images "$tmp/images" && cd "$tmp" && mkdir -p node_modules/.cache
+tmp=$(mktemp -d) && cp *.html *.css *.js _worker.js robots.txt sitemap.xml favicon.svg favicon-32.png favicon.ico apple-touch-icon.png og-image.png "$tmp" && cp -a images "$tmp/images" && cd "$tmp" && mkdir -p node_modules/.cache
 npx --yes wrangler@3 pages deploy . --project-name gs-groksites --branch main --commit-dirty=true
 ```
 
