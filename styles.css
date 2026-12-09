@@ -484,6 +484,10 @@ legend { font-weight: 600; font-size: 0.9rem; color: var(--silver-bright); margi
 .form-msg { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 12px; border: 1px solid rgba(183,215,198,.35); background: rgba(183,215,198,.08); color: var(--ok); }
 .form-msg.show { display: block; }
 .form-msg strong { color: var(--silver-bright); }
+.form-msg.error { border-color: rgba(240,150,150,.45); background: rgba(240,150,150,.08); color: #f3b4b4; }
+.form-msg a { color: inherit; text-decoration: underline; }
+.hp-field { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
+.btn[disabled] { opacity: .7; cursor: progress; }
 
 /* CTA band --------------------------------------------------------------- */
 .cta-band {
