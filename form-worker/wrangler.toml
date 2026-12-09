@@ -8,3 +8,11 @@ preview_urls = false
 [[send_email]]
 name = "EMAIL"
 destination_address = "brandlancaster@gmail.com"
+
+# Rate limiting binding (per client IP). Period must be 10 or 60 seconds.
+# 5 submissions per 60 s per IP. The ~10-minute window uses the Cache API (see src/index.js).
+[[unsafe.bindings]]
+name = "RL_BURST"
+type = "ratelimit"
+namespace_id = "7301"
+simple = { limit = 5, period = 60 }

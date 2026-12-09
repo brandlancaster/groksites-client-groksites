@@ -86,3 +86,26 @@ Requires `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the environment.
 ### Form backend Worker (`form-worker/`)
 
 `form-worker/` holds the source of the separate Worker `gs-groksites-form` (deploy with `npx wrangler@3 deploy` from that folder). It has no public URL (`workers_dev = false`); the Pages project `gs-groksites` reaches it through the production service binding `FORM`. Its `EMAIL` send_email binding is restricted to the verified destination `brandlancaster@gmail.com`.
+
+## Contact form spam protection
+
+Applies to the groksites.com contact form (Dec 9, 2026) and is reusable for client sites. Code: `form-worker/index.js`, with all settings in the `CONFIG` block and the phrase list `SPAM_PHRASES` at the top.
+
+Request path: browser → `/api/contact` on the Pages site (`_worker.js`, origin check, overwrites `x-client-ip` with `CF-Connecting-IP`) → service binding `FORM` → `gs-groksites-form` Worker → email.
+
+Checks, in order:
+
+| # | Check | Rule | Response |
+|---|---|---|---|
+| 1 | Size limit | body > 20 KB | 413 |
+| 2 | Origin (Pages `_worker.js`) | `Origin` present and not `https://groksites.com` | 403 |
+| 3 | Honeypot | hidden `company_website` filled | silent drop (fake `{"ok":true}`) |
+| 4 | Timing | hidden `form_loaded_at`; < 3 s after load, missing, or > 24 h old | silent drop |
+| 5 | Field validation | required name/business/email, lengths, allowed select values | 400 |
+| 6 | Per-IP rate limit | ~5 per 10 min: `RL_BURST` rate limiting binding (5 per 60 s) + Cache API sliding window (5 per 600 s); both per Cloudflare location, best effort | 429 + friendly message, `Retry-After: 600` |
+| 7 | Content filters | > 2 URLs across name/business/url/message (emails not counted), HTML `<a href>` / BBCode `[url]`/`[link]` links, phrases in `SPAM_PHRASES` (SEO, backlinks, guest post, crypto, forex, loans, casino, …) | silent drop |
+| 8 | Turnstile | siteverify server-side, fail closed; requires `success === true`, `action === "contact"`, `hostname` = `groksites.com` | 403 |
+
+Turnstile: widget `groksites-contact` (managed), sitekey `0x4AAAAAAGoMp6ZYh429L0Jg`, domains groksites.com, localhost, 127.0.0.1. The secret is stored only as the Worker secret `TURNSTILE_SECRET` on `gs-groksites-form`; never commit it. The widget is rendered explicitly and `turnstile.reset()` runs after every submit attempt.
+
+Reuse for a client site: copy `form-worker/`, edit `CONFIG` (site name, domain, destination, sender, thresholds, Turnstile hostnames), create a Turnstile widget for the client's domain, store its secret as `TURNSTILE_SECRET` on that Worker, add the `FORM` service binding to the client's Pages project, and add the widget container + `form_loaded_at` + honeypot to the client's form.
