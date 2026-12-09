@@ -84,6 +84,8 @@
             <div style="margin-top:18px"><label for="url">Current website or listing <span class="opt">(optional)</span></label><input id="url" name="url" type="url" placeholder="https://"></div>
             <div class="hp-field" aria-hidden="true"><label for="company_website">Leave this field empty</label><input id="company_website" name="company_website" type="text" tabindex="-1" autocomplete="off"></div>
             <div style="margin-top:18px"><label for="msg">Tell us about your business</label><textarea id="msg" name="msg" placeholder="What you do, where you’re located, and what you’d like your site to help with."></textarea></div>
+            <input type="hidden" id="form_loaded_at" name="form_loaded_at" value="">
+            <div id="contact-turnstile" class="turnstile-box"></div>
             <div class="btn-row" style="margin-top:22px"><button class="btn primary" type="submit">Send my brief <span class="arrow" aria-hidden="true">&rarr;</span></button></div>
             <div id="form-msg" class="form-msg" tabindex="-1"></div>
           </form>
@@ -152,6 +154,18 @@
       </div>
     </div>
   </footer>
+  <script>
+    // Cloudflare Turnstile (explicit rendering). Widget sitekey is public.
+    window.gsContactTurnstileId = undefined;
+    window.onContactTurnstileLoad = function () {
+      window.gsContactTurnstileId = window.turnstile.render("#contact-turnstile", {
+        sitekey: "0x4AAAAAAGoMp6ZYh429L0Jg",
+        action: "contact",
+        theme: "dark"
+      });
+    };
+  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onContactTurnstileLoad&render=explicit" async defer></script>
   <script src="pricing.js"></script>
   <script src="script.js"></script>
 </body>

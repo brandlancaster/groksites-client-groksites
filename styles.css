@@ -488,6 +488,7 @@ legend { font-weight: 600; font-size: 0.9rem; color: var(--silver-bright); margi
 .form-msg a { color: inherit; text-decoration: underline; }
 .hp-field { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
 .btn[disabled] { opacity: .7; cursor: progress; }
+.turnstile-box { margin-top: 18px; min-height: 65px; }
 
 /* CTA band --------------------------------------------------------------- */
 .cta-band {

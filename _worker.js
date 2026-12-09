@@ -25,7 +25,10 @@ export default {
       const origin = request.headers.get("origin");
       if (origin && origin !== `https://${CANONICAL_HOST}`) return json(403, { ok: false, error: "Forbidden" });
       if (!env.FORM) return json(503, { ok: false, error: "The form is temporarily unavailable. Please email us at hello@groksites.com." });
-      return env.FORM.fetch(request);
+      // Forward the real client IP for per-IP rate limiting. Always overwrite so a visitor can't spoof it.
+      const headers = new Headers(request.headers);
+      headers.set("x-client-ip", request.headers.get("cf-connecting-ip") || "");
+      return env.FORM.fetch(new Request(request, { headers }));
     }
     return env.ASSETS.fetch(request);
   },
