@@ -17,11 +17,11 @@ Live: https://groksites.com (Cloudflare Pages project `gs-groksites`; `groksites
 | `process.html` | Brief → Demo → Approve → Launch → Care timeline + what we ask for |
 | `about.html` | Studio story and approach (no names, stats or client claims) |
 | `faq.html` | Grouped FAQ (`details`/`summary`) |
-| `contact.html` | Get started form (static; shows a sample confirmation, sends nothing). Supports `?plan=monthly|annual|build` |
+| `contact.html` | Get started form (posts to `/api/contact`; sends an email to the owner). Supports `?plan=monthly|annual|build` |
 | `404.html` | Custom not-found page (Cloudflare Pages serves it automatically) |
 | `styles.css` | All styles. Theme colors are CSS variables in `:root` |
 | `pricing.js` | **Single source for prices** (see below) |
-| `script.js` | Mobile menu, work filters, sample form, scroll reveal, footer year |
+| `script.js` | Mobile menu, work filters, contact form submit, scroll reveal, footer year |
 | `images/hero/` | Home hero photo: `hero-owner-1280.webp` (desktop, 1280×720) and `hero-owner-800.webp` (mobile crop, 800×600), served with `<picture>`. AI-generated image of a fictional person (not a real customer). Alternates are kept outside the repo. |
 | `favicon.svg`, `favicon-32.png`, `favicon.ico`, `apple-touch-icon.png`, `og-image.png` | Lumen G favicon set and 1200×630 social preview image |
 | `images/brand/` | Lumen logo lockups (on-dark and on-light) |
@@ -45,8 +45,8 @@ Current (draft, still being finalized):
 
 ## Placeholders / to confirm before launch
 
-- **Email `hello@groksites.com`** — placeholder; confirm the mailbox exists (footer on every page, `contact.html`, `about.html`).
-- **Contact form** — no backend. `script.js` shows a sample confirmation only. Connect a form service (e.g. Cloudflare Pages Functions, Formspree) before launch.
+- **Email `hello@groksites.com`** — live: Cloudflare Email Routing forwards it (and contact@, sales@, support@, billing@, updates@, social@) to the verified destination `brandlancaster@gmail.com`.
+- **Contact form** — live. `script.js` POSTs JSON to `/api/contact`; `_worker.js` forwards it through the `FORM` service binding to the separate Worker `gs-groksites-form` (source in `/workspace/form-backend/gs-groksites-form`, no public URL). That Worker validates (honeypot `company_website`, field checks, 20 KB limit) and emails the submission via its `EMAIL` send_email binding (restricted to the verified destination) from `forms@groksites.com`, reply-to = submitter.
 - **Work gallery** — 12 live demos, all fictional businesses, each labeled "Fictional demo business":
   Bowerholt Construction (gs-demo-contractor), Amberwick Coffee & Bakery (gs-demo-coffee),
   Lumbrera Cocina Costera (gs-demo-restaurant), The Larkholt Group (gs-demo-realtor),
@@ -82,3 +82,7 @@ npx --yes wrangler@3 pages deploy . --project-name gs-groksites --branch main --
 ```
 
 Requires `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the environment.
+
+### Form backend Worker (`form-worker/`)
+
+`form-worker/` holds the source of the separate Worker `gs-groksites-form` (deploy with `npx wrangler@3 deploy` from that folder). It has no public URL (`workers_dev = false`); the Pages project `gs-groksites` reaches it through the production service binding `FORM`. Its `EMAIL` send_email binding is restricted to the verified destination `brandlancaster@gmail.com`.
